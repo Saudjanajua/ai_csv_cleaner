@@ -3,7 +3,8 @@
 An intelligent, privacy-first full-stack web application that cleans, transforms, and sanitizes messy CSV datasets using natural-language instructions.
 
 ### 🌐 Live Demo
-👉 **[Try SaudCSV AI Live Here](https://hf.space)**
+👉 **[Try SaudCSV AI Live Here](https://huggingface.co/spaces/saudjanjua/saud-ai-csv-cleaner
+)**
 
 ---
 
