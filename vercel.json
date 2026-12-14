@@ -1,0 +1,9 @@
+{
+  "builds": [
+    { "src": "csv_file.py", "use": "@vercel/python" }
+  ],
+  "routes": [
+    { "src": "/(.*)", "dest": "csv_file.py" }
+  ]
+}
+
