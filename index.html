@@ -5,75 +5,50 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SaudCSV AI — Free AI CSV Cleaner Online</title>
     <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Times New Roman', Times, serif;
-        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Times New Roman', Times, serif; }
         body { background: #ffffff; color: #0f172a; line-height: 1.6; }
         nav { display: flex; justify-content: space-between; align-items: center; max-width: 1120px; margin: 0 auto; padding: 18px 24px; border-bottom: 1px solid #f1f5f9; }
         .logo { font-size: 22px; font-weight: bold; color: #0f172a; display: flex; align-items: center; gap: 8px; }
         .logo-dot { width: 10px; height: 10px; background: #10b981; border-radius: 50%; }
         .nav-links { display: flex; gap: 24px; font-size: 16px; color: #475569; }
         .nav-links a { text-decoration: none; color: inherit; }
-        .nav-links a:hover { color: #10b981; }
 
-        .hero { max-width: 820px; margin: 44px auto 30px; padding: 0 20px; text-align: center; }
+        .hero { max-width: 820px; margin: 40px auto 26px; padding: 0 20px; text-align: center; }
         .eyebrow { font-size: 13px; font-weight: bold; letter-spacing: 1.5px; text-transform: uppercase; color: #10b981; margin-bottom: 10px; }
-        .hero h1 { font-size: 42px; font-weight: bold; margin-bottom: 12px; }
-        .hero p { font-size: 18px; color: #64748b; max-width: 620px; margin: 0 auto 20px; }
+        .hero h1 { font-size: 40px; font-weight: bold; margin-bottom: 12px; }
+        .hero p { font-size: 18px; color: #64748b; max-width: 620px; margin: 0 auto 18px; }
         .privacy-pill { display: inline-block; background: #f8fafc; border: 1px solid #e2e8f0; color: #475569; font-size: 15px; padding: 8px 18px; border-radius: 10px; }
 
         .upload-wrapper { max-width: 760px; margin: 0 auto; padding: 0 20px; }
-        .drop-zone { border: 2px dashed #cbd5e1; background: #f8fafc; border-radius: 18px; padding: 40px 24px; text-align: center; cursor: pointer; transition: 0.2s; }
+        .api-bar { margin-bottom: 14px; }
+        .api-input { width: 100%; padding: 12px 16px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 16px; outline: none; background: #f8fafc; }
+        .api-input:focus { border-color: #10b981; background: #fff; }
+
+        .drop-zone { border: 2px dashed #cbd5e1; background: #f8fafc; border-radius: 18px; padding: 38px 24px; text-align: center; cursor: pointer; transition: 0.2s; }
         .drop-zone:hover, .drop-zone.dragover { border-color: #10b981; background: #ecfdf5; }
         .btn-select { background: #0f172a; color: #fff; border: none; padding: 12px 28px; border-radius: 10px; font-size: 16px; font-weight: bold; cursor: pointer; margin-top: 12px; }
-        .btn-select:hover { background: #1e293b; }
 
-        .controls-box { margin-top: 18px; display: flex; gap: 12px; flex-wrap: wrap; }
+        .controls-box { margin-top: 16px; display: flex; gap: 12px; flex-wrap: wrap; }
         .rule-input { flex: 1; min-width: 260px; padding: 13px 16px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 16px; outline: none; }
-        .rule-input:focus { border-color: #10b981; }
         .btn-clean { background: #10b981; color: #fff; border: none; padding: 13px 28px; border-radius: 10px; font-size: 16px; font-weight: bold; cursor: pointer; }
-        .btn-clean:hover { background: #059669; }
         .btn-clean:disabled { opacity: 0.6; cursor: not-allowed; }
 
         #output-panel { display: none; max-width: 960px; margin: 36px auto; padding: 24px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 18px; }
         .output-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 10px; }
         .model-badge { background: #d1fae5; color: #065f46; padding: 5px 14px; border-radius: 999px; font-size: 14px; font-weight: bold; }
         .btn-dl { background: #0f172a; color: white; border: none; padding: 10px 22px; border-radius: 10px; font-size: 15px; font-weight: bold; cursor: pointer; }
-        .btn-dl:hover { background: #1e293b; }
 
         .table-scroll { overflow-x: auto; background: white; border: 1px solid #e2e8f0; border-radius: 12px; max-height: 340px; }
         table { width: 100%; border-collapse: collapse; font-size: 15px; text-align: left; }
         th { background: #f1f5f9; color: #334155; font-weight: bold; padding: 10px 14px; border-bottom: 1px solid #e2e8f0; position: sticky; top: 0; }
         td { padding: 9px 14px; border-bottom: 1px solid #f1f5f9; color: #475569; }
-
-        .section { max-width: 980px; margin: 72px auto; padding: 0 24px; }
-        .section-title { text-align: center; font-size: 30px; font-weight: bold; margin-bottom: 32px; }
-        .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 18px; }
-        .feat-card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px; padding: 20px; }
-        .feat-card h3 { font-size: 18px; font-weight: bold; margin-bottom: 8px; }
-        .feat-card p { font-size: 15px; color: #64748b; }
-
-        .steps-list { max-width: 640px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
-        .step-item { display: flex; align-items: center; gap: 14px; font-size: 17px; color: #334155; }
-        .step-num { width: 30px; height: 30px; border-radius: 50%; background: #10b981; color: white; font-weight: bold; font-size: 15px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-
-        .faq-list { max-width: 720px; margin: 0 auto; }
-        .faq-item { border-bottom: 1px solid #e2e8f0; padding: 16px 0; cursor: pointer; }
-        .faq-q { display: flex; justify-content: space-between; font-weight: bold; font-size: 17px; }
-        .faq-a { display: none; font-size: 16px; color: #64748b; margin-top: 8px; }
-        .faq-item.open .faq-a { display: block; }
     </style>
 </head>
 <body>
     <nav>
         <div class="logo"><span class="logo-dot"></span> SaudCSV AI</div>
         <div class="nav-links">
-            <a href="#features">What It Cleans</a>
-            <a href="#how">How It Works</a>
-            <a href="#faq">FAQ</a>
+            <a href="https://github.com" target="_blank">GitHub Source Code</a>
         </div>
     </nav>
 
@@ -81,20 +56,23 @@
         <div class="eyebrow">AI-POWERED DATA SANITIZER</div>
         <h1>Free AI CSV Cleaner Online</h1>
         <p>Upload any messy CSV file. Our self-healing Gemini AI engine removes duplicates, fills missing cells, and fixes formatting in seconds.</p>
-        <div class="privacy-pill">100% In-Memory Processing — Your files are never saved on disk or database.</div>
+        <div class="privacy-pill">100% Client-Side Privacy — Your CSV and API Key never leave your browser.</div>
     </section>
 
     <div class="upload-wrapper">
+        <div class="api-bar">
+            <input type="password" id="apiKeyInput" class="api-input" placeholder="Paste your free Google Gemini API Key here (from https://google.com)">
+        </div>
+
         <div class="drop-zone" id="dropZone">
             <div style="font-size:38px; margin-bottom:10px;">📂</div>
             <div style="font-weight:bold; font-size:18px;" id="fileLabel">Drop your CSV file here, or click to browse</div>
             <button type="button" class="btn-select" id="selectBtn">Select CSV File</button>
-            <div style="font-size:14px; color:#94a3b8; margin-top:10px;">Supports UTF-8 and Excel CSV files</div>
             <input type="file" id="fileInput" accept=".csv" style="display:none">
         </div>
 
         <div class="controls-box">
-            <input type="text" id="customRule" class="rule-input" placeholder="Optional custom rule (e.g. 'Fill empty marks with 0') — or leave blank for Auto-Clean">
+            <input type="text" id="customRule" class="rule-input" placeholder="Optional custom rule (e.g. 'Fill empty values with 100') — or leave blank for Auto-Clean">
             <button type="button" class="btn-clean" id="cleanBtn">Clean CSV Now</button>
         </div>
     </div>
@@ -110,149 +88,7 @@
         <div class="table-scroll" id="tableContainer"></div>
     </div>
 
-    <section class="section" id="features">
-        <div class="eyebrow" style="text-align:center;">WHAT IT CLEANS</div>
-        <h2 class="section-title">What a messy CSV usually needs</h2>
-        <div class="grid-4">
-            <div class="feat-card"><h3>Blank and duplicate rows</h3><p>Empty rows and repeated records are detected automatically and removed cleanly.</p></div>
-            <div class="feat-card"><h3>Stray spaces</h3><p>Extra whitespace before or after values is trimmed so your data stays consistent.</p></div>
-            <div class="feat-card"><h3>Missing values (0 / NIL)</h3><p>Empty numeric cells are filled with 0 and missing text fields with NIL automatically.</p></div>
-            <div class="feat-card"><h3>Labels and typos</h3><p>Inconsistent spelling and capitalization across columns are standardized by AI.</p></div>
-        </div>
-    </section>
-
-    <section class="section" id="how">
-        <div class="eyebrow" style="text-align:center;">HOW IT WORKS</div>
-        <h2 class="section-title">How to clean a CSV file online</h2>
-        <div class="steps-list">
-            <div class="step-item"><span class="step-num">1</span><span>Drop a messy CSV file in the box above or select it from your computer.</span></div>
-            <div class="step-item"><span class="step-num">2</span><span>Optionally add your own custom rule, or let AI Auto-Clean run automatically.</span></div>
-            <div class="step-item"><span class="step-num">3</span><span>Preview the cleaned table instantly and click Download Clean CSV.</span></div>
-        </div>
-    </section>
-
-    <section class="section" id="faq">
-        <div class="eyebrow" style="text-align:center;">QUESTIONS</div>
-        <h2 class="section-title">Before you drop a CSV</h2>
-        <div class="faq-list">
-            <div class="faq-item"><div class="faq-q"><span>Is my file saved on the server?</span><span>+</span></div><div class="faq-a">No. Your CSV is processed directly in server memory (RAM) and immediately discarded after returning your cleaned file.</div></div>
-            <div class="Sfaq-item"><div class="faq-q"><span>Can I apply my own cleaning rules?</span><span>+</span></div><div class="faq-a">Yes! Type any plain-English instruction in the rule box before clicking Clean CSV Now.</div></div>
-            <div class="faq-item"><div class="faq-q"><span>What happens if one AI model is busy?</span><span>+</span></div><div class="faq-a">Our backend automatically discovers live Gemini models and switches to the next available model without interruption.</div></div>
-        </div>
-                </div>
-    </section>
-
-    <script>
-        let selectedFile = null;
-        let cleanedCSVData = "";
-
-        const dropZone = document.getElementById("dropZone");
-        const fileInput = document.getElementById("fileInput");
-        const selectBtn = document.getElementById("selectBtn");
-        const cleanBtn = document.getElementById("cleanBtn");
-        const downloadBtn = document.getElementById("downloadBtn");
-
-        selectBtn.addEventListener("click", (e) => {
-            e.stopPropagation();
-            fileInput.click();
-        });
-
-        dropZone.addEventListener("click", () => {
-            fileInput.click();
-        });
-
-        fileInput.addEventListener("change", (e) => {
-            if (e.target.files.length) {
-                handleFileSelect(e.target.files[0]);
-            }
-        });
-
-        dropZone.addEventListener("dragover", (e) => {
-            e.preventDefault();
-            dropZone.classList.add("dragover");
-        });
-
-        dropZone.addEventListener("dragleave", () => {
-            dropZone.classList.remove("dragover");
-        });
-
-        dropZone.addEventListener("drop", (e) => {
-            e.preventDefault();
-            dropZone.classList.remove("dragover");
-            if (e.dataTransfer.files.length) {
-                handleFileSelect(e.dataTransfer.files[0]);
-            }
-        });
-
-        function handleFileSelect(file) {
-            if (!file) return;
-            selectedFile = file;
-            document.getElementById("fileLabel").innerText = "Selected: " + file.name;
-        }
-
-        cleanBtn.addEventListener("click", async () => {
-            if (!selectedFile) {
-                alert("Please select or drop a .csv file first!");
-                return;
-            }
-
-            const formData = new FormData();
-            formData.append("file", selectedFile);
-            formData.append("custom_rule", document.getElementById("customRule").value);
-
-            cleanBtn.disabled = true;
-            cleanBtn.innerText = "Cleaning with AI...";
-
-            try {
-                const res = await fetch("/ai-clean", { method: "POST", body: formData });
-                const data = await res.json();
-                if (!res.ok) {
-                    alert("Error: " + (data.detail || "Cleaning failed"));
-                    return;
-                }
-
-                cleanedCSVData = data.cleaned_csv;
-                document.getElementById("modelBadge").innerText = "Powered by " + data.model_used;
-                renderTable(cleanedCSVData);
-                document.getElementById("output-panel").style.display = "block";
-                document.getElementById("output-panel").scrollIntoView({ behavior: "smooth" });
-            } catch (err) {
-                alert("Connection error: " + err);
-            } finally {
-                cleanBtn.disabled = false;
-                cleanBtn.innerText = "Clean CSV Now";
-            }
-        });
-
-        function renderTable(csvText) {
-            const lines = csvText.trim().split(/\r?\n/);
-            if (!lines.length) return;
-            let html = "<table><thead><tr>";
-            lines[0].split(",").forEach(h => html += `<th>${h}</th>`);
-            html += "</tr></thead><tbody>";
-            for (let i = 1; i < lines.length; i++) {
-                html += "<tr>";
-                lines[i].split(",").forEach(cell => html += `<td>${cell}</td>`);
-                html += "</tr>";
-            }
-            html += "</tbody></table>";
-            document.getElementById("tableContainer").innerHTML = html;
-        }
-
-        downloadBtn.addEventListener("click", () => {
-            const blob = new Blob([cleanedCSVData], { type: "text/csv;charset=utf-8;" });
-            const a = document.createElement("a");
-            a.href = URL.createObjectURL(blob);
-            a.download = "cleaned_" + (selectedFile ? selectedFile.name : "data.csv");
-            a.click();
-        });
-
-        document.querySelectorAll(".faq-item").forEach(item => {
-            item.addEventListener("click", () => {
-                item.classList.toggle("open");
-            });
-        });
-    </script>
+    <script src="app.js"></script>
 </body>
 </html>
 
